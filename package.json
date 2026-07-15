@@ -1,0 +1,9 @@
+{
+  "name": "lost-and-found-web",
+  "version": "0.1.0",
+  "description": "School lost-and-found mobile web (phase 1 demo)",
+  "scripts": {
+    "test": "node --test",
+    "start": "node tools/serve.js"
+  }
+}
