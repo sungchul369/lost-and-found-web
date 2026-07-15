@@ -1,1 +1,102 @@
-﻿/* style.css — Task 5에서 채웁니다. */
+﻿/* style.css — 모바일 우선 분실물 앱 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  background: #f2f2f7; color: #1c1c1e;
+}
+.app {
+  max-width: 480px; margin: 0 auto; min-height: 100vh;
+  background: #fff; padding: 20px 16px 40px;
+}
+.screen { display: none; }
+.screen.active { display: block; }
+
+h1 { font-size: 26px; margin: 8px 0 2px; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+h4 { margin: 0 0 4px; font-size: 15px; }
+.muted { color: #8a8a8e; font-size: 14px; }
+
+/* 버튼 */
+.pbtn {
+  display: block; width: 100%; text-align: center;
+  padding: 15px; border-radius: 14px; font-weight: 700; font-size: 16px;
+  border: none; margin-top: 12px; cursor: pointer;
+}
+.pbtn.primary { background: #2563eb; color: #fff; }
+.pbtn.lose { background: #ffe1e1; color: #b42318; }
+.pbtn.find { background: #dbeafe; color: #1d4ed8; }
+.pbtn.ghost { background: transparent; color: #8a8a8e; }
+.pbtn:disabled { opacity: .5; cursor: default; }
+
+/* 시작 화면 */
+.home-hero { text-align: center; margin: 48px 0 40px; }
+.home-hero .logo { font-size: 48px; }
+.home-actions { margin-top: 20px; }
+
+/* 입력 폼 */
+.field { margin-top: 16px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: #555; margin-bottom: 6px; }
+.inp {
+  width: 100%; padding: 12px; border: 1px solid #d5d5da;
+  border-radius: 10px; font-size: 15px; background: #fafafc; color: #333;
+}
+.row2 { display: flex; gap: 8px; }
+.row2 > * { flex: 1; }
+
+/* 물품종류 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid #d5d5da;
+  background: #fafafc; color: #444; font-size: 14px; cursor: pointer;
+}
+.chip.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+/* 사진 */
+.photo {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; height: 140px; border: 2px dashed #c9c9d0; border-radius: 14px;
+  color: #9a9a9e; font-size: 14px; background: #fafafc; cursor: pointer; overflow: hidden;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 결과 카드 */
+.card {
+  display: flex; gap: 12px; border: 1px solid #e5e5ea;
+  border-radius: 14px; padding: 12px; margin-top: 12px; cursor: pointer;
+}
+.thumb {
+  width: 68px; height: 68px; border-radius: 10px; background: #ececf1; flex: none;
+  display: flex; align-items: center; justify-content: center; font-size: 26px; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { min-width: 0; }
+.badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.badge-high { background: #dcfce7; color: #15803d; }
+.badge-mid { background: #fef9c3; color: #a16207; }
+.badge-low { background: #eee; color: #777; }
+.empty { text-align: center; color: #8a8a8e; padding: 48px 0; }
+
+/* 상세 */
+.big-photo {
+  height: 200px; border-radius: 14px; background: #ececf1;
+  display: flex; align-items: center; justify-content: center; font-size: 40px;
+  margin-bottom: 12px; overflow: hidden;
+}
+.big-photo img { width: 100%; height: 100%; object-fit: cover; }
+.kv { display: flex; justify-content: space-between; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #f0f0f3; }
+.kv .k { color: #8a8a8e; }
+.store {
+  background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
+  border-radius: 12px; padding: 14px; font-size: 15px; margin-top: 16px;
+}
+
+/* 로딩 / 완료 */
+.center-msg { text-align: center; margin: 60px 0 24px; }
+.big-emoji { font-size: 56px; }
+.spinner {
+  width: 48px; height: 48px; margin: 0 auto 20px;
+  border: 5px solid #e5e5ea; border-top-color: #2563eb; border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

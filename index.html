@@ -7,6 +7,106 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>분실물 찾기 (준비 중)</h1>
+  <div class="app">
+
+    <!-- 1. 시작 (역할 선택) -->
+    <section id="screen-home" class="screen active">
+      <div class="home-hero">
+        <div class="logo">🔎</div>
+        <h1>분실물 찾기</h1>
+        <p class="muted">우리 학교 분실물 관리</p>
+      </div>
+      <div class="home-actions">
+        <button id="btn-lose" class="pbtn lose">🙁 물건을 잃어버렸어요</button>
+        <button id="btn-find" class="pbtn find">🙂 물건을 주웠어요</button>
+      </div>
+    </section>
+
+    <!-- 2. 체크리스트 (공통) -->
+    <section id="screen-form" class="screen">
+      <h2 id="form-title">체크리스트</h2>
+
+      <!-- 습득자 전용: 사진 -->
+      <div id="finder-only">
+        <div class="field">
+          <label>사진</label>
+          <label for="photo-input" class="photo" id="photo-preview">📷<span>사진 찍기 / 앨범에서 선택</span></label>
+          <input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>물품 종류 (하나 선택)</label>
+        <div id="item-type-chips" class="chips"></div>
+      </div>
+      <div class="field">
+        <label>습득물명</label>
+        <input id="item-name" class="inp" type="text" placeholder="예) 곰돌이 미끄럼 케이스">
+      </div>
+      <div class="field">
+        <label>습득일자</label>
+        <input id="item-date" class="inp" type="date">
+      </div>
+      <div class="field">
+        <label>장소</label>
+        <div class="row2">
+          <select id="place-major" class="inp"></select>
+          <select id="place-minor" class="inp"><option value="">소분류 선택</option></select>
+        </div>
+      </div>
+
+      <!-- 습득자 전용: 보관장소 -->
+      <div class="field" id="storage-field">
+        <label>보관장소</label>
+        <input id="storage-place" class="inp" type="text" placeholder="예) 2층 교무실">
+      </div>
+
+      <button id="submit-btn" class="pbtn primary">등록하기</button>
+      <button class="pbtn ghost to-home">← 처음으로</button>
+    </section>
+
+    <!-- 3. 등록 완료 -->
+    <section id="screen-registered" class="screen">
+      <div class="center-msg">
+        <div class="big-emoji">✅</div>
+        <h2>등록되었습니다!</h2>
+        <p class="muted">주인이 찾을 수 있도록 목록에 올렸어요.<br>감사합니다 🙏</p>
+      </div>
+      <button class="pbtn find to-home">처음으로</button>
+    </section>
+
+    <!-- 4. 조회중 -->
+    <section id="screen-loading" class="screen">
+      <div class="center-msg">
+        <div class="spinner"></div>
+        <h2>비슷한 물건을 찾는 중…</h2>
+        <p class="muted">입력하신 정보와 대조하고 있어요</p>
+      </div>
+    </section>
+
+    <!-- 5. 검색 결과 -->
+    <section id="screen-results" class="screen">
+      <h2>🗂️ 이런 물건들이 있어요</h2>
+      <p id="results-count" class="muted"></p>
+      <div id="results-list"></div>
+      <button class="pbtn ghost to-home">← 처음으로</button>
+    </section>
+
+    <!-- 6. 상세 -->
+    <section id="screen-detail" class="screen">
+      <div id="detail-photo" class="big-photo">📦</div>
+      <h2 id="detail-name"></h2>
+      <div id="detail-info"></div>
+      <div id="detail-store" class="store"></div>
+      <button id="found-btn" class="pbtn primary">✅ 이 물건을 찾았어요!</button>
+      <button id="back-to-results" class="pbtn ghost">← 목록으로</button>
+    </section>
+
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
